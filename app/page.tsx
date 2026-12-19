@@ -1,69 +1,52 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Star, MapPin } from "lucide-react";
+import ClothingRailHeroDemo from "@/components/product-rail-demo";
+import { DealsSection } from "@/components/deals-section";
+import { CollectionGrid } from "@/components/collection-grid";
+import { GOOGLE_REVIEWS, STORE_INFO } from "@/lib/products";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <ClothingRailHeroDemo />
+      <DealsSection />
+      <CollectionGrid />
+
+      <section className="border-t border-border/80 bg-card">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-14">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#D62839]">
+                <Star className="size-3 fill-[#D62839]" />
+                {STORE_INFO.rating.toFixed(1)} Google Rating · {STORE_INFO.reviewCount} Reviews
+              </p>
+              <h2 className="mt-1 text-xl font-medium tracking-tight sm:text-2xl">
+                Loved in Pupri, Bihar
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-medium uppercase tracking-[0.12em]">
+              <Link href="/about" className="text-muted-foreground hover:text-foreground underline underline-offset-4">
+                About M4M
+              </Link>
+              <Link href="/contact" className="inline-flex items-center gap-1 text-foreground hover:text-[#D62839]">
+                <MapPin className="size-3.5" /> Visit Store
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {GOOGLE_REVIEWS.map((r) => (
+              <figure key={r.author} className="border border-border bg-background p-4">
+                <p className="font-mono text-[11px] text-[#D62839]">{"★".repeat(r.rating)}</p>
+                <blockquote className="mt-2 text-sm text-foreground">&ldquo;{r.quote}&rdquo;</blockquote>
+                <figcaption className="mt-2 text-[11px] text-muted-foreground">
+                  {r.author} · Verified Google Review
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
